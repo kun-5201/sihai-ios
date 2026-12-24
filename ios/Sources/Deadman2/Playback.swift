@@ -80,8 +80,9 @@ final class PlaybackSession: ObservableObject {
     private var probeTask: Task<Void, Never>?
     private var generation = 0
 
-    init(engine: PlayerEngine? = nil) {
-        self.engine = engine ?? PlayerEngineFactory.make()
+    init(engine providedEngine: PlayerEngine? = nil) {
+        let engine = providedEngine ?? PlayerEngineFactory.make()
+        self.engine = engine
         engine.onStateChange = { [weak self] in
             self?.engineTick &+= 1
         }
