@@ -21,9 +21,10 @@ jobs:
 
       - name: Generate Xcode project (XcodeGen)
         run: |
-          brew install xcodegen
+          curl -fsSL --retry 3 -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.45.4/xcodegen.zip
+          unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen
           cd ios
-          xcodegen generate
+          /tmp/xcodegen/xcodegen/bin/xcodegen generate
 
       # 加密自测（硬门槛，不过不发包）：同一份 Crypto.swift +
       # AnimerepSecrets.swift 解一段录好的真实加密搜索响应，
