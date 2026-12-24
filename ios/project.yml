@@ -1,0 +1,61 @@
+name: Deadman2
+
+options:
+  bundleIdPrefix: com.kun5201
+  deploymentTarget:
+    iOS: "16.2"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+packages:
+  MPVKit:
+    url: https://github.com/mpvkit/MPVKit.git
+    exactVersion: 1.1.1
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.2"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  Deadman2:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/Deadman2
+      # 用户自己的 QQ 反馈群二维码（原图，原样进 bundle，见 FeedbackQQ.swift）。
+      - path: Sources/Deadman2/feedback-qq-group.jpg
+        buildPhase: resources
+    dependencies:
+      - package: MPVKit
+        product: MPVKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kun5201.sihai
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      # info.path 是 XcodeGen 必填项：生成工程时把下面 properties
+      # 写成 Info.plist 的落盘路径（构建机上生成，不进提交）。
+      path: Sources/Deadman2/Info.plist
+      properties:
+        CFBundleDisplayName: 四海
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+        # 业务 host、CMS/TVBox 接口与解析域名多为明文 HTTP，必须放行。
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        UIBackgroundModes:
+          - audio
+        # 反馈跳 QQ 加群前用 canOpenURL 探 QQ 是否安装（见 FeedbackQQ.swift）。
+        LSApplicationQueriesSchemes:
+          - mqqapi
+          - mqq
+          - qq

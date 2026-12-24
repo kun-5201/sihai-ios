@@ -1,0 +1,6 @@
+.build/
+Payload/
+dist/
+ios/*.xcodeproj/
+ios/Pods/
+.DS_Store
