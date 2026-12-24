@@ -71,7 +71,7 @@ jobs:
             test ! -f "$APP_PATH/carousel$i.mp4" || { echo "::error::carousel$i.mp4 still in bundle"; exit 1; }
           done
           echo "--- manual route selection in binary, no auto-upgrade race ---"
-          if ! grep -aq "选线" "$APP_PATH/Deadman2"; then
+          if ! grep -aq "manual select route" "$APP_PATH/Deadman2"; then
             echo "::error::route panel strings missing from app binary"; exit 1;
           fi
           if grep -aq "raceCandidates\|nextCMSCandidate\|lxyyCandidate" "$APP_PATH/Deadman2"; then
