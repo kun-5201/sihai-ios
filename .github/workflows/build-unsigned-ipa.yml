@@ -71,16 +71,16 @@ jobs:
             test ! -f "$APP_PATH/carousel$i.mp4" || { echo "::error::carousel$i.mp4 still in bundle"; exit 1; }
           done
           echo "--- manual route selection in binary, no auto-upgrade race ---"
-          if ! strings "$APP_PATH/Deadman2" 2>/dev/null | grep -q "选线"; then
+          if ! grep -aq "选线" "$APP_PATH/Deadman2"; then
             echo "::error::route panel strings missing from app binary"; exit 1;
           fi
-          if strings "$APP_PATH/Deadman2" 2>/dev/null | grep -q "raceCandidates\|nextCMSCandidate\|lxyyCandidate"; then
+          if grep -aq "raceCandidates\|nextCMSCandidate\|lxyyCandidate" "$APP_PATH/Deadman2"; then
             echo "::error::auto-upgrade race symbols still in binary"; exit 1;
           fi
           echo "--- MPVKit embedded, CO4K gone ---"
           ls "$APP_PATH/Frameworks" || true
           ls "$APP_PATH/Frameworks" | grep -qi "mpv" || { echo "::error::MPVKit frameworks not embedded"; exit 1; }
-          if strings "$APP_PATH/Deadman2" 2>/dev/null | grep -q "CO4K\|dduo-co4k"; then
+          if grep -aq "CO4K\|dduo-co4k" "$APP_PATH/Deadman2"; then
             echo "::error::CO4K symbols still in binary"; exit 1;
           fi
 
